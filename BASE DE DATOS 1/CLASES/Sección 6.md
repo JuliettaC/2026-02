@@ -32,3 +32,5 @@ FROM <nombre_tabla>
 WHERE <condicion>;
 ```
 
+
+
