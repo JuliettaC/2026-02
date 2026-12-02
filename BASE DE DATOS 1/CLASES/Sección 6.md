@@ -30,4 +30,5 @@ Para mostrar un **subjuego de columnas** filtradas por una condición:
 SELECT <columna_1, columna_2>
 FROM <nombre_tabla>
 WHERE <condicion>;
-``` [cite: 142, 143, 144, 145, 146, 147, 149, 150]
+```
+
