@@ -62,3 +62,45 @@ WHERE <condicion>;
 |**TCL**|Lenguaje de control transaccional|Gestiona las transacciones de la base de datos|
 
 ***
+## 6.3 Lenguaje de definición de datos (DDL)
+
+#### 1. Conceptos clave y sintaxis exacta
+**Objetos de base de datos y reglas de nombres**
+- **Objetos:** Tabla (almacenamiento básico en filas), Vista (subjuego lógico de una o más tablas), Secuencia (genera números), Índice (mejora el rendimiento de consultas) y Sinónimo (nombre alternativo).
+- **Reglas de nombres (tablas y columnas):** Deben empezar por una letra, medir entre 1 y 30 caracteres, usar solo `A-Z`, `a-z`, `0-9`, `_`, `$` y `#`, no duplicar otro objeto del mismo usuario y no ser una palabra reservada de Oracle.
+
+**Tipos de datos más evaluados**
+
+|**Tipo de dato**|**Uso principal**|
+|---|---|
+|`VARCHAR2(size)`|Texto de longitud variable (obligatorio indicar tamaño; máx. 32767 bytes).|
+|`CHAR(size)`|Texto de longitud fija (por defecto 1; máx. 2000 bytes).|
+|`NUMBER(p, s)`|Números: `p` es precisión (total de dígitos, 1 a 38) y `s` es escala (decimales a la derecha, -84 a 127).|
+|`DATE` / `TIMESTAMP`|Fecha y hora hasta el segundo (`DATE`) o con segundos fraccionarios (`TIMESTAMP`).|
+|`INTERVAL`|Diferencias de tiempo: `INTERVAL YEAR TO MONTH` e `INTERVAL DAY TO SECOND`.|
+|`CLOB` / `BLOB` / `BFILE`|Grandes objetos de texto (`CLOB`), binarios dentro de la BD (`BLOB`) o archivo binario externo (`BFILE`).|
+
+**Las 5 restricciones de integridad**
+- `NOT NULL`: Impide valores nulos en la columna.
+- `UNIQUE`: Todos los valores deben ser únicos (sí permite `NULL`).
+- `PRIMARY KEY`: Identifica cada fila de forma única (`UNIQUE` + `NOT NULL`). Solo puede haber **una** por tabla.
+- `FOREIGN KEY`: Relaciona una columna con la llave primaria de otra tabla (o de la misma). Acepta valores existentes en la tabla principal o `NULL`. Palabras clave opcionales: `ON DELETE CASCADE` (borra filas hijas) y `ON DELETE SET NULL` (pone la FK en `NULL`).
+- `CHECK`: Exige que una condición sea verdadera para cada fila; no puede referenciar columnas de otras tablas.
+### Lo esencial de la Lección 6-4: DML (Manipulación de datos)
+
+- **Operaciones DML:** `INSERT` (agregar), `UPDATE` (modificar) y `DELETE` (eliminar filas).
+- **`INSERT`:** Agrega una fila a la vez. Si omites la lista de columnas, debes entregar un valor para cada columna en el orden exacto de la tabla. Para insertar nulos puedes omitir la columna o escribir `NULL`, y puedes usar funciones como `SYSDATE` o `TO_DATE`.
+- **Trampa al copiar tablas:** Al ejecutar `CREATE TABLE copia AS (SELECT * FROM tabla);`, **solo se copian las restricciones `NOT NULL`**.
+- **Cuidado con omitir `WHERE`:** Si ejecutas `UPDATE` o `DELETE` sin cláusula `WHERE`, se modifican o eliminan **todas** las filas de la tabla.
+- **Errores de integridad:** No puedes asignar una clave foránea que no exista en la tabla principal, ni borrar una fila cuya llave primaria esté siendo usada como clave foránea en otra tabla.
+- **Trampa clásica (`DELETE` vs. `TRUNCATE`):** `TRUNCATE TABLE tabla;` elimina todas las filas dejando la estructura intacta, pero es una sentencia **DDL** (no DML), por lo que no se puede deshacer fácilmente.
+
+>La diferencia clave para el parcial es esta: `DELETE` es **DML** y permite deshacer el borrado si te arrepientes, mientras que `TRUNCATE` es **DDL** (vacía todas las filas manteniendo la estructura de la tabla), pero **no se puede deshacer fácilmente**.
+
+Pasemos a la **Lección 6-7: Restricción de datos (`WHERE`)**, donde filtramos filas con operadores de comparación y condiciones lógicas. Vamos directo a las 5 reglas que más preguntan en el parcial:
+
+- 🎯 **`BETWEEN` (rangos):** Incluye ambos extremos y el valor menor siempre va primero. Ejemplo: `salary BETWEEN 1000 AND 2000`.
+- 📋 **`IN` (listas):** Busca coincidencias exactas dentro de un grupo. Ejemplo: `department_id IN (10, 20, 30)`.
+- 🔍 **`LIKE` (comodines de texto):** Usa `%` para **cero o más** caracteres y `_` para **exactamente un** carácter. Los textos van en comillas simples y distinguen mayúsculas de minúsculas.
+- 🕳️ **`IS NULL` (trampa clásica):** Para buscar valores vacíos nunca se escribe `= NULL`; siempre se usa `IS NULL` (o `IS NOT NULL`).
+- ⚡ **Prioridad (`AND` antes que `OR`):** Oracle evalúa primero el `AND` y después el `OR`, a menos que pongas paréntesis para cambiar ese orden.
