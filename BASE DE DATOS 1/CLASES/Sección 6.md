@@ -40,11 +40,25 @@ WHERE <condicion>;
     - **Llave primaria (Primary Key):** Identifica de forma única cada fila dentro de una tabla.
     - **Clave foránea (Foreign Key):** Relaciona de forma lógica datos entre varias tablas.
 - **Qué es SQL:** Es un lenguaje **declarativo basado en juegos** (conjuntos) que sirve de interfaz para definir, recuperar, manipular y controlar datos. Es estándar **ANSI** y compatible con **ISO (SQL 1999)**. No necesitas indicar rutas físicas ni saber cómo se guardan los datos en disco.
+> APRENDER 
 - **Fases del procesamiento SQL (en orden exacto):**
     1. Análisis
     2. Optimización
     3. Generación del Origen de la Fila
     4. Ejecución
-- **Herramientas cliente para Oracle Database:** Las tres herramientas mencionadas en el curso para enviar comandos SQL al servidor son **Oracle Application Express (APEX)**, **SQL*Plus** y **Oracle SQL Developer**.
+---
+- **Herramientas cliente para Oracle Database:** Las tres herramientas mencionadas en el curso para enviar comandos SQL al servidor son **Oracle Application Express (APEX)**, **`SQL*Plus`** y **Oracle SQL Developer**.
 
+> APRENDER
 
+**Tipos de comandos SQL:**
+
+|**Sigla**|**Nombre**|**Función principal**|
+|---|---|---|
+|**DDL**|Lenguaje de definición de datos|Define estructuras de bases de datos|
+|**DML**|Lenguaje de manipulación de datos|Manipula datos (`INSERT`, `UPDATE`, `DELETE`)|
+|**DQL**|Lenguaje de consulta de datos|Selecciona o consulta datos (`SELECT`)|
+|**DCL**|Lenguaje de control de datos|Controla el acceso de usuarios|
+|**TCL**|Lenguaje de control transaccional|Gestiona las transacciones de la base de datos|
+
+***
