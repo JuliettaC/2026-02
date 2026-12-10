@@ -104,3 +104,15 @@ Pasemos a la **Lección 6-7: Restricción de datos (`WHERE`)**, donde filtramos 
 - 🔍 **`LIKE` (comodines de texto):** Usa `%` para **cero o más** caracteres y `_` para **exactamente un** carácter. Los textos van en comillas simples y distinguen mayúsculas de minúsculas.
 - 🕳️ **`IS NULL` (trampa clásica):** Para buscar valores vacíos nunca se escribe `= NULL`; siempre se usa `IS NULL` (o `IS NOT NULL`).
 - ⚡ **Prioridad (`AND` antes que `OR`):** Oracle evalúa primero el `AND` y después el `OR`, a menos que pongas paréntesis para cambiar ese orden.
+
+Vamos con la última lección: **Lección 6-8: Ordenamiento de datos (`ORDER BY`)**. Estas son las 5 reglas que más entran en el parcial:
+
+- 📍 **Ubicación obligatoria:** `ORDER BY` siempre va **al final** de toda la sentencia `SELECT`.
+    
+- ↕️ **Orden por defecto:** Si no escribes nada, ordena en forma ascendente (`ASC`: menor a mayor, A-Z). Para invertirlo, agregas `DESC` (mayor a menor, Z-A).
+    
+- 🏷️ **Alias y múltiples columnas:** A diferencia de `WHERE`, `ORDER BY` sí reconoce los alias del `SELECT`. Si ordenas por dos columnas (`ORDER BY department_id, salary DESC`), el `DESC` solo afecta a la columna que tiene justo a su izquierda (`salary`).
+    
+- 🕳️ **Posición de los `NULL`:** En Oracle, los valores `NULL` se muestran **al final** en orden ascendente (`ASC`) y **al principio** en orden descendente (`DESC`).
+    
+- ❓ **Variables de sustitución y `ROWNUM`:** Un solo `&` pide un dato al usuario en cada ejecución; `&&` lo guarda y lo reutiliza sin volver a preguntar. `ROWNUM` sirve para traer los _N_ primeros registros.
